@@ -1,0 +1,25 @@
+name: Static validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Python and JSON syntax
+        run: |
+          python -m compileall -q collector grafana
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          for p in Path('grafana').rglob('*.json'):
+              json.loads(p.read_text())
+          PYCODE
+      - name: Shell syntax
+        run: bash -n collector/wait_ready.sh
+      - name: Compose configuration
+        run: docker compose config --quiet

@@ -1,0 +1,15 @@
+# Manual installation — draft, not clean-room tested
+
+Use an isolated Debian 13 test VM and an authorized Bbox. Review all scripts before use. The baseline uses `/opt/bbox-engineering-pro`, user `bboxadmin`, router IPv4 `192.168.1.1`, and hostname `mabbox.bytel.fr`. Different environments require edits to collector, readiness and systemd configuration. Do not copy production secrets.
+
+1. Install Git, Python 3.13 with venv, curl, iputils-ping and Docker Engine with Compose from their official installation guides. Create a non-root service account `bboxadmin` and clone the repository into `/opt/bbox-engineering-pro` with appropriate ownership.
+2. As bboxadmin, run `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, and `.venv/bin/python -m playwright install chromium`. Install Chromium OS dependencies with the official Playwright procedure (`sudo .venv/bin/python -m playwright install-deps chromium` from the project directory). Verify browser launch as the service user.
+3. Review both Compose files and the image digests in `environment-inventory.txt`. The baseline uses mutable `latest` tags; pin verified digests before reproducible deployment. Keep 8428 and 9115 on loopback. Restrict Grafana access using firewall/host forwarding. Validate `sudo docker compose config --quiet`, then `sudo docker compose up -d`. Change the initial Grafana password and verify datasource health.
+4. Provision the router password interactively outside Git: `sudo install -d -m 700 /etc/bbox-monitor`, then `sudo python3 -c 'import getpass,os; p="/etc/bbox-monitor/bbox.password"; fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.write(fd,getpass.getpass("Bbox password: ").encode()); os.close(fd)'`. This refuses to overwrite an existing credential. Use authorized credentials only.
+5. Review and copy the exported `systemd/bbox-collector.service`, `systemd/bbox-network.service` and radio drop-ins into `/etc/systemd/system/` with root ownership. Ensure provisioning directories are readable by the Grafana container and `collector/wait_ready.sh` is executable. Run `sudo systemctl daemon-reload`, then `sudo systemd-analyze verify bbox-collector.service bbox-network.service`. Enable/start the two collectors using `sudo systemctl enable --now bbox-collector bbox-network`.
+6. Check `sudo journalctl -u bbox-collector -n 30 --no-pager`, `sudo journalctl -u bbox-network -n 10 --no-pager`, `curl -fsS http://127.0.0.1:8428/health`, Grafana dashboards and alert rules. Validate freshness and 22 rules before relying on alerts.
+7. Optional Speedtest: obtain official CLI separately, review licensing and install at the path expected by the collector. Keep `bbox-speedtest.timer` disabled. Do not enable unattended tests without reviewing terms and traffic budget.
+
+Rollback: stop the affected service; restore reviewed previous code/configuration from Git, reload systemd if required, and restart. Do not use destructive Git resets on a production checkout. See [backup](BACKUP-RESTORE.md).
+
+This procedure is a reference, not a production-ready installer; record any deviations and report sanitized errors.

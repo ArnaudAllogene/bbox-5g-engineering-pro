@@ -1,144 +1,65 @@
-# BBOX 5G Engineering Pro
+![BBOX 5G Engineering Pro](assets/banner.svg)
 
-Advanced 5G radio engineering, network observability,
-capacity monitoring and self-healing platform.
+[Français](README.fr.md) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Compatibility](docs/COMPATIBILITY.md)
 
-## Project status
+![Status](https://img.shields.io/badge/status-release%20candidate-orange) ![Python](https://img.shields.io/badge/Python-3.13-blue) ![Debian](https://img.shields.io/badge/Debian-13-red) ![Grafana](https://img.shields.io/badge/Grafana-3%20dashboards-orange)
 
-Release candidate: v1.5.0-rc.1
+# Take control of your 5G connection
 
-Private engineering project.
+Independent monitoring for the Bouygues Telecom 5G Box. Collect radio telemetry, understand network quality, analyze capacity and detect interruptions without modifying router firmware or installing an agent on the router.
+
+**Current baseline: v1.5.0-rc.1.** Experimental release candidate; installation on a clean machine and watchdog fault recovery have not yet been qualified.
+
+## Reference hardware
+
+![Generic gateway illustration, not a product photograph](assets/hardware-illustration.svg)
+
+The reference subscription is the [Bouygues Telecom 5G Box offer](https://www.bouyguestelecom.fr/offres-internet/5g-box). The tested gateway is reported as Arcadyan, firmware 25.9.36 (30 March 2026), with LTE B3 and NR n78 in NSA mode observed. Exact hardware revision and compatibility with other firmware remain unverified. Pricing and eligibility are intentionally not reproduced. See [compatibility](docs/COMPATIBILITY.md).
+
+## What you can monitor
+
+| Domain | Features |
+|---|---|
+| Radio engineering | LTE/NR RSRP, RSRQ, SINR, PCI, TAC, cell identifiers, bands, channel numbers, reported bandwidth and WAN counters |
+| Network observatory | ICMP RTT, jitter, loss, DNS and HTTPS probes |
+| Capacity | Download/upload, idle and loaded latency, bufferbloat, test volume |
+| Alerting | 22 Grafana rules, collector freshness, radio and network quality, DNS/HTTPS availability |
+| Self-healing | Application watchdog (120 s), systemd restart delay (60 s); nominal operation validated, fault injection pending |
 
 ## Architecture
 
-BBOX 5G
-  -> Playwright Radio Collector
-  -> VictoriaMetrics
-  -> Grafana Dashboards and Alerting
+![Data collection and monitoring architecture](assets/architecture.svg)
 
-Network monitoring:
-  -> ICMP Network Collector
-  -> Blackbox Exporter (DNS / HTTPS)
-  -> VictoriaMetrics
+Reference VM: Debian 13, 2 vCPU, 4 GB RAM, 20 GB virtual disk. Python/Playwright collectors run under systemd; VictoriaMetrics, Grafana and Blackbox Exporter run in Docker Compose. Retention: 90 days. No router root access required.
 
-Capacity monitoring:
-  -> Ookla Speedtest CLI
-  -> Python Speedtest Collector
-  -> VictoriaMetrics
+## Dashboard gallery
 
-## Infrastructure
+Real screenshots are not included yet. The [capture guide](docs/SCREENSHOTS.md) explains how to add anonymized images. The three provisioned dashboards are:
 
-- Debian 13.8 Trixie
-- Oracle VirtualBox
-- 2 vCPU
-- 4 GB RAM
-- 20 GB virtual disk
-- Docker Engine and Docker Compose
-- Python 3.13
-- Playwright / Chromium
-- VictoriaMetrics
-- Grafana
-- Prometheus Blackbox Exporter
-- systemd
+- **Radio Engineering** — `/d/bbox-engineering-pro`
+- **Network Observatory** — `/d/bbox-network-observatory`
+- **Capacity Engineering** — `/d/bbox-capacity-engineering`
 
-## Features
+## Example benchmark
 
-### Radio Engineering
+One real test on the reference connection, 26 November 2026 (not a guarantee):
 
-- LTE and 5G NR monitoring
-- RSRP, RSRQ and SINR
-- PCI, TAC and cell identifiers
-- Radio bands and channel numbers
-- Reported channel bandwidth
-- WAN traffic counters
-- Historical radio measurements
+| Download | Upload | Idle latency | Loaded download | Loaded upload | Loss |
+|---:|---:|---:|---:|---:|---:|
+| 585.28 Mbps | 102.31 Mbps | 19.67 ms | 49.09 ms | 204.96 ms | 0% |
 
-### Network Observatory
+Upload bufferbloat: +185.29 ms relative to idle. Test traffic: approximately 660 MB. Speedtest is optional and its timer is disabled; obtain the CLI separately and check its terms before use.
 
-- IPv4 ICMP latency
-- Packet loss
-- Jitter and latency deviation
-- HTTPS availability and response time
-- DNS availability and response time
+## Getting started
 
-### Capacity Engineering
+Read [installation](docs/INSTALLATION.md) first. This is a manual reference procedure, not a verified one-click installer. Use a dedicated test VM, authorized router credentials and local-only access. See [operations](docs/OPERATIONS.md), [security](SECURITY.md) and [backup](docs/BACKUP-RESTORE.md).
 
-- Download and upload throughput
-- Idle and loaded latency
-- Bufferbloat
-- Speedtest traffic consumption
-- Historical capacity measurements
+## Project status and contribution
 
-### Alerting
+[Project state](docs/PROJECT-STATE.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-- 22 Grafana alert rules
-- Collector freshness monitoring
-- Radio quality thresholds
-- Network performance thresholds
-- DNS and HTTPS availability
-- Warning and Critical severity levels
+Contributions and sanitized compatibility reports are welcome. Never publish subscriber identifiers, raw browser sessions, passwords or public IP addresses.
 
-### Self-Healing
+## Independence and rights
 
-- Radio collector V2.2
-- Automatic BBOX authentication
-- IPv4 hostname resolution
-- Dependency readiness checks
-- Application watchdog: 120 seconds
-- systemd restart delay: 60 seconds
-- Restart rate limiting
-- Controlled Chromium shutdown
-
-## Repository structure
-
-    collector/       Python collectors and readiness script
-    grafana/         Dashboards and alerting provisioning
-    victoriametrics/ Scraping configuration
-    blackbox/        DNS and HTTPS monitoring configuration
-    systemd/         Services, timers and overrides
-    docs/            Engineering documentation
-    scripts/         Maintenance and deployment scripts
-
-## Operational services
-
-- bbox-collector.service
-- bbox-network.service
-- bbox-speedtest.service
-- bbox-speedtest.timer (disabled)
-
-## Security
-
-Credentials are managed outside Git.
-The repository must not contain passwords,
-private keys, browser sessions or raw subscriber data.
-
-## Validation status
-
-- Radio collection: validated
-- Network collection: validated
-- DNS and HTTPS monitoring: validated
-- Grafana alert provisioning: validated
-- Radio critical outage detection: validated
-- Radio alert recovery: validated
-- Radio V2.2 nominal operation: validated
-- Self-healing fault injection: pending
-- Network outage testing: pending
-- Blackbox outage testing: pending
-- External notifications: pending
-- Backup and restore testing: pending
-
-## Limitations
-
-BBOX firmware interfaces are not guaranteed stable.
-The collector relies on authenticated browser responses.
-Reported bandwidth is not independently validated.
-VirtualBox NAT may affect ICMP measurements.
-The application watchdog cannot detect a completely
-blocked Python execution loop.
-Docker images must be pinned for reproducible deployment.
-Speedtest automation remains disabled.
-
-## License
-
-Private project. No public distribution license granted.
-Third-party software remains subject to its own licenses.
+Independent project; not affiliated with, endorsed by or supported by Bouygues Telecom or Arcadyan. Product names identify compatibility only. Third-party components retain their own licenses. The proposed MIT license must be approved by the repository owner before publication. No commercial product photography is redistributed.

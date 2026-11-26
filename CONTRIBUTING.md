@@ -1,0 +1,3 @@
+# Contributing / Contribuer
+
+French and English contributions are welcome. Open an issue describing the problem, tested firmware and sanitized logs. Use a branch for each change, keep changes focused, run syntax/configuration tests, update documentation and include evidence of functional tests. Do not commit credentials, private keys, raw CGI, subscriber IDs, public IP, browser sessions, screenshots with identifying details, third-party binaries or raw test results. Never test against equipment you do not administer. Do not submit proprietary code without authorization. Security issues: contact the maintainer privately, never publish secrets in an issue. License of contributions to be confirmed when the project license is approved.
