@@ -1,0 +1,11 @@
+[Unit]
+Description=BBOX Daily Capacity Measurement
+
+[Timer]
+OnCalendar=*-*-* 21:00:00
+AccuracySec=1min
+Persistent=false
+Unit=bbox-speedtest.service
+
+[Install]
+WantedBy=timers.target

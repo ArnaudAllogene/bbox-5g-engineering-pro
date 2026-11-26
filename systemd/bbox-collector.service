@@ -1,0 +1,39 @@
+[Unit]
+Description=BBOX 5G Engineering Pro Collector
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+
+User=bboxadmin
+Group=bboxadmin
+
+WorkingDirectory=/opt/bbox-engineering-pro
+
+Environment=HOME=/home/bboxadmin
+Environment=PYTHONUNBUFFERED=1
+
+LoadCredential=bbox.password:/etc/bbox-monitor/bbox.password
+
+ExecStart=/opt/bbox-engineering-pro/.venv/bin/python /opt/bbox-engineering-pro/collector/bbox_collector_v2.py
+
+Restart=always
+RestartSec=60
+
+TimeoutStopSec=30
+KillMode=mixed
+
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1907 @@
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "BBOX - Collectors",
+      "folder": "BBOX Alerting",
+      "interval": "30s",
+      "rules": [
+        {
+          "uid": "bbox-radio-stale",
+          "title": "Radio Collector Stale",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(((time()-last_over_time(bbox_collector_last_sample_timestamp_seconds[10m])) or vector(999999)) > bool 30) * (((time()-last_over_time(bbox_collector_last_sample_timestamp_seconds[10m])) or vector(999999)) <= bool 120)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "30s",
+          "annotations": {
+            "summary": "Radio Collector Stale",
+            "description": "No fresh Radio sample"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "collector"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-radio-down",
+          "title": "Radio Collector Down",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(time()-last_over_time(bbox_collector_last_sample_timestamp_seconds[10m])) or vector(999999)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        120
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "0s",
+          "annotations": {
+            "summary": "Radio Collector Down",
+            "description": "Radio collector data unavailable"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "collector"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-network-stale",
+          "title": "Network Collector Stale",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(((time()-last_over_time(bbox_net_collector_last_sample_timestamp_seconds[10m])) or vector(999999)) > bool 45) * (((time()-last_over_time(bbox_net_collector_last_sample_timestamp_seconds[10m])) or vector(999999)) <= bool 120)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "30s",
+          "annotations": {
+            "summary": "Network Collector Stale",
+            "description": "No fresh Network sample"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "collector"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-network-down",
+          "title": "Network Collector Down",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(time()-last_over_time(bbox_net_collector_last_sample_timestamp_seconds[10m])) or vector(999999)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        120
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "0s",
+          "annotations": {
+            "summary": "Network Collector Down",
+            "description": "Network collector data unavailable"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "collector"
+          },
+          "isPaused": false
+        }
+      ]
+    },
+    {
+      "orgId": 1,
+      "name": "BBOX - Radio",
+      "folder": "BBOX Alerting",
+      "interval": "30s",
+      "rules": [
+        {
+          "uid": "bbox-rsrp_dbm-warn",
+          "title": "NR RSRP Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((bbox_radio_rsrp_dbm{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) <= bool -100) * ((bbox_radio_rsrp_dbm{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) > bool -110)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "NR RSRP Degraded",
+            "description": "NR RSRP below warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "radio"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-rsrp_dbm-crit",
+          "title": "NR RSRP Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(bbox_radio_rsrp_dbm{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) <= bool -110",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "NR RSRP Critical",
+            "description": "NR RSRP below critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "radio"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-rsrq_db-warn",
+          "title": "NR RSRQ Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((bbox_radio_rsrq_db{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) <= bool -15) * ((bbox_radio_rsrq_db{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) > bool -19)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "NR RSRQ Degraded",
+            "description": "NR RSRQ below warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "radio"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-rsrq_db-crit",
+          "title": "NR RSRQ Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(bbox_radio_rsrq_db{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) <= bool -19",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "NR RSRQ Critical",
+            "description": "NR RSRQ below critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "radio"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-sinr_db-warn",
+          "title": "NR SINR Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((bbox_radio_sinr_db{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) <= bool 10) * ((bbox_radio_sinr_db{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) > bool 0)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "NR SINR Degraded",
+            "description": "NR SINR below warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "radio"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-sinr_db-crit",
+          "title": "NR SINR Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(bbox_radio_sinr_db{tech=\"NR\"} and on() ((time()-bbox_collector_last_sample_timestamp_seconds) < 30)) <= bool 0",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "NR SINR Critical",
+            "description": "NR SINR below critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "radio"
+          },
+          "isPaused": false
+        }
+      ]
+    },
+    {
+      "orgId": 1,
+      "name": "BBOX - Network",
+      "folder": "BBOX Alerting",
+      "interval": "30s",
+      "rules": [
+        {
+          "uid": "bbox-internet-rtt-warn",
+          "title": "Internet RTT Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((avg_over_time(bbox_net_rtt_avg_ms{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) > bool 50) * ((avg_over_time(bbox_net_rtt_avg_ms{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) <= bool 100)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "Internet RTT Degraded",
+            "description": "Internet RTT above warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-internet-rtt-crit",
+          "title": "Internet RTT Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(avg_over_time(bbox_net_rtt_avg_ms{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45))",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        100
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "Internet RTT Critical",
+            "description": "Internet RTT above critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-jitter-warn",
+          "title": "Internet Jitter Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((avg_over_time(bbox_net_jitter_ms{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) > bool 15) * ((avg_over_time(bbox_net_jitter_ms{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) <= bool 30)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "Internet Jitter Degraded",
+            "description": "Internet Jitter above warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-jitter-crit",
+          "title": "Internet Jitter Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(avg_over_time(bbox_net_jitter_ms{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45))",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        30
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "Internet Jitter Critical",
+            "description": "Internet Jitter above critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-loss-warn",
+          "title": "Internet Packet Loss Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((avg_over_time(bbox_net_packet_loss_percent{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) > bool 2) * ((avg_over_time(bbox_net_packet_loss_percent{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) <= bool 10)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "Internet Packet Loss Degraded",
+            "description": "Internet Packet Loss above warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-loss-crit",
+          "title": "Internet Packet Loss Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(avg_over_time(bbox_net_packet_loss_percent{target!=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45))",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        10
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "Internet Packet Loss Critical",
+            "description": "Internet Packet Loss above critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-lan-rtt-warn",
+          "title": "BBOX LAN RTT Degraded",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((avg_over_time(bbox_net_rtt_avg_ms{target=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) > bool 10) * ((avg_over_time(bbox_net_rtt_avg_ms{target=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45)) <= bool 30)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "BBOX LAN RTT Degraded",
+            "description": "BBOX LAN RTT above warning threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "network"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-lan-rtt-crit",
+          "title": "BBOX LAN RTT Critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "(avg_over_time(bbox_net_rtt_avg_ms{target=\"bbox\"}[3m]) and on() ((time()-bbox_net_collector_last_sample_timestamp_seconds) < 45))",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        30
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "3m",
+          "annotations": {
+            "summary": "BBOX LAN RTT Critical",
+            "description": "BBOX LAN RTT above critical threshold"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "network"
+          },
+          "isPaused": false
+        }
+      ]
+    },
+    {
+      "orgId": 1,
+      "name": "BBOX - Services",
+      "folder": "BBOX Alerting",
+      "interval": "30s",
+      "rules": [
+        {
+          "uid": "bbox-dns-warn",
+          "title": "DNS Partial Failure",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((3-((sum((probe_success{job=\"bbox_dns\",instance=\"1.1.1.1\"} and (up{job=\"bbox_dns\",instance=\"1.1.1.1\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"1.1.1.1\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_dns\",instance=\"8.8.8.8\"} and (up{job=\"bbox_dns\",instance=\"8.8.8.8\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"8.8.8.8\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_dns\",instance=\"94.140.14.14\"} and (up{job=\"bbox_dns\",instance=\"94.140.14.14\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"94.140.14.14\"})) < 90))) or vector(0)))) >= bool 1) * ((3-((sum((probe_success{job=\"bbox_dns\",instance=\"1.1.1.1\"} and (up{job=\"bbox_dns\",instance=\"1.1.1.1\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"1.1.1.1\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_dns\",instance=\"8.8.8.8\"} and (up{job=\"bbox_dns\",instance=\"8.8.8.8\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"8.8.8.8\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_dns\",instance=\"94.140.14.14\"} and (up{job=\"bbox_dns\",instance=\"94.140.14.14\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"94.140.14.14\"})) < 90))) or vector(0)))) < bool 3)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "2m",
+          "annotations": {
+            "summary": "DNS Partial Failure",
+            "description": "One or two DNS probes failed"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "dns"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-dns-crit",
+          "title": "DNS Total Failure",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "3-((sum((probe_success{job=\"bbox_dns\",instance=\"1.1.1.1\"} and (up{job=\"bbox_dns\",instance=\"1.1.1.1\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"1.1.1.1\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_dns\",instance=\"8.8.8.8\"} and (up{job=\"bbox_dns\",instance=\"8.8.8.8\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"8.8.8.8\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_dns\",instance=\"94.140.14.14\"} and (up{job=\"bbox_dns\",instance=\"94.140.14.14\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_dns\",instance=\"94.140.14.14\"})) < 90))) or vector(0)))",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        2.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "2m",
+          "annotations": {
+            "summary": "DNS Total Failure",
+            "description": "All three DNS probes failed"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "dns"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-https-warn",
+          "title": "HTTPS Partial Failure",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "((3-((sum((probe_success{job=\"bbox_https\",instance=\"https://www.google.com\"} and (up{job=\"bbox_https\",instance=\"https://www.google.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.google.com\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"} and (up{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_https\",instance=\"https://www.microsoft.com\"} and (up{job=\"bbox_https\",instance=\"https://www.microsoft.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.microsoft.com\"})) < 90))) or vector(0)))) >= bool 1) * ((3-((sum((probe_success{job=\"bbox_https\",instance=\"https://www.google.com\"} and (up{job=\"bbox_https\",instance=\"https://www.google.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.google.com\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"} and (up{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_https\",instance=\"https://www.microsoft.com\"} and (up{job=\"bbox_https\",instance=\"https://www.microsoft.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.microsoft.com\"})) < 90))) or vector(0)))) < bool 3)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "2m",
+          "annotations": {
+            "summary": "HTTPS Partial Failure",
+            "description": "One or two HTTPS probes failed"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "warning",
+            "component": "https"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "bbox-https-crit",
+          "title": "HTTPS Total Failure",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "victoriametrics",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "victoriametrics"
+                },
+                "editorMode": "code",
+                "expr": "3-((sum((probe_success{job=\"bbox_https\",instance=\"https://www.google.com\"} and (up{job=\"bbox_https\",instance=\"https://www.google.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.google.com\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"} and (up{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.cloudflare.com\"})) < 90))) or vector(0))+(sum((probe_success{job=\"bbox_https\",instance=\"https://www.microsoft.com\"} and (up{job=\"bbox_https\",instance=\"https://www.microsoft.com\"} == 1) and ((time()-timestamp(probe_success{job=\"bbox_https\",instance=\"https://www.microsoft.com\"})) < 90))) or vector(0)))",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "type": "threshold",
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        2.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    },
+                    "reducer": {
+                      "type": "last",
+                      "params": []
+                    },
+                    "type": "query"
+                  }
+                ]
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "2m",
+          "annotations": {
+            "summary": "HTTPS Total Failure",
+            "description": "All three HTTPS probes failed"
+          },
+          "labels": {
+            "project": "bbox-engineering-pro",
+            "severity": "critical",
+            "component": "https"
+          },
+          "isPaused": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+BBOX 5G Engineering Pro
+Inventory date: 2026-11-26T22:54:25+01:00
+
+========== OPERATING SYSTEM ==========
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+========== PYTHON ==========
+Python 3.13.5
+
+========== DOCKER ==========
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:44:19 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:41 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+========== DOCKER COMPOSE ==========
+Docker Compose version v5.8.0
+
+========== IMAGE VERSIONS ==========
+--- bbox-victoriametrics ---
+ID=sha256:322a7a92fdcc269280e9c38af94c83bc76827a31b792acbc60e44394e7f29c20 Digests=["victoriametrics/victoria-metrics@sha256:322a7a92fdcc269280e9c38af94c83bc76827a31b792acbc60e44394e7f29c20"]
+--- bbox-grafana ---
+ID=sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101 Digests=["grafana/grafana@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"]
+--- bbox-blackbox ---
+ID=sha256:ea1c7aa3ef3f307cd03e85f34abb604478ccb90b567fc690da0cd9776da76b13 Digests=["prom/blackbox-exporter@sha256:ea1c7aa3ef3f307cd03e85f34abb604478ccb90b567fc690da0cd9776da76b13"]
+
+========== PYTHON DEPENDENCIES ==========
+greenlet==3.5.6
+playwright==1.65.2
+prometheus_client==0.26.0
+
+========== SPEEDTEST VERSION ==========
+Speedtest by Ookla 1.2.0.84 (ea6b6773cf) Linux/x86_64-linux-musl 6.12.118+deb13-amd64 x86_64
+
+The official command line client for testing the speed and performance
+of your internet connection.

@@ -1,0 +1,31 @@
+[Unit]
+Description=BBOX 5G Capacity Speedtest
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+
+User=bboxadmin
+Group=bboxadmin
+
+WorkingDirectory=/opt/bbox-engineering-pro
+
+Environment=HOME=/home/bboxadmin
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/opt/bbox-engineering-pro/.venv/bin/python /opt/bbox-engineering-pro/collector/speedtest_collector.py
+
+TimeoutStartSec=150
+TimeoutStopSec=15
+
+Nice=5
+UMask=0077
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+StandardOutput=journal
+StandardError=journal

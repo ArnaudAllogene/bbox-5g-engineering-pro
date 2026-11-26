@@ -1,0 +1,32 @@
+[Unit]
+Description=BBOX Network Performance Collector
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=bboxadmin
+Group=bboxadmin
+
+WorkingDirectory=/opt/bbox-engineering-pro
+
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/opt/bbox-engineering-pro/.venv/bin/python /opt/bbox-engineering-pro/collector/network_collector.py
+
+Restart=always
+RestartSec=30
+TimeoutStopSec=30
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+UMask=0077
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

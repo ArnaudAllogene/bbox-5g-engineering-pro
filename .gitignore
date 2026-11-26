@@ -1,0 +1,62 @@
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Runtime data
+backup/
+browser/
+tools/
+data/
+logs/
+*.log
+*.lock
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.password
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+cookies*
+storage_state*
+auth.json
+.ssh/
+
+# Experimental scripts
+collector/test_bbox.py
+collector/test_bbox_v2.py
+collector/.test-radio-fault
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Operating system and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Virtual machines and archives
+*.vdi
+*.vmdk
+*.ova
+*.ovf
+*.tar
+*.tar.gz
+*.zip
+
+# Docker persistent data
+grafana_data/
+vm_data/

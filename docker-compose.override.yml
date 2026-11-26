@@ -1,0 +1,34 @@
+services:
+
+  victoriametrics:
+    ports:
+      - "127.0.0.1:8428:8428"
+
+  blackbox:
+    image: prom/blackbox-exporter:latest
+    container_name: bbox-blackbox
+    restart: unless-stopped
+
+    command:
+      - "--config.file=/config/blackbox.yml"
+
+    volumes:
+      - ./blackbox/blackbox.yml:/config/blackbox.yml:ro
+
+    ports:
+      - "127.0.0.1:9115:9115"
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    networks:
+      - monitoring
+
+  grafana:
+    dns:
+      - 192.168.1.1
+      - 1.1.1.1
+      - 8.8.8.8
