@@ -34,11 +34,31 @@ Reference VM: Debian 13, 2 vCPU, 4 GB RAM, 20 GB virtual disk. Python/Playwright
 
 ## Dashboard gallery
 
-Real screenshots are not included yet. The [capture guide](docs/SCREENSHOTS.md) explains how to add anonymized images. The three provisioned dashboards are:
+Real screenshots from 26 November 2026. Results are specific to this environment.
 
-- **Radio Engineering** — `/d/bbox-engineering-pro`
-- **Network Observatory** — `/d/bbox-network-observatory`
-- **Capacity Engineering** — `/d/bbox-capacity-engineering`
+### Radio Engineering
+
+RSRP, RSRQ and SINR for LTE and NR.
+
+![Radio Engineering](assets/screenshots/radio-dashboard.png)
+
+### Network Observatory
+
+Collector health and LAN/Internet latency.
+
+![Network Observatory](assets/screenshots/network-dashboard.png)
+
+### Capacity Engineering
+
+563.91 Mbps download, 99.96 Mbps upload, 16.81 ms idle latency; upload bufferbloat +198.15 ms.
+
+![Capacity Engineering](assets/screenshots/capacity-dashboard.png)
+
+### Grafana Alerting
+
+Four provisioned rule groups (collapsed in this capture).
+
+![Grafana Alerting](assets/screenshots/alerting-dashboard.png)
 
 ## Example benchmark
 

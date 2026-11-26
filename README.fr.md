@@ -26,7 +26,33 @@ Projet communautaire indépendant de supervision avancée de la Bbox 5G de Bouyg
 
 ![Architecture technique](assets/architecture.svg)
 
-Trois dashboards Grafana : Radio Engineering, Network Observatory et Capacity Engineering. Les captures réelles seront ajoutées après anonymisation : [guide des captures](docs/SCREENSHOTS.md).
+## Galerie de supervision
+
+Captures réelles du 26 novembre 2026. Les résultats sont propres à cet environnement.
+
+### Radio Engineering
+
+RSRP, RSRQ et SINR LTE et NR.
+
+![Radio Engineering](assets/screenshots/radio-dashboard.png)
+
+### Network Observatory
+
+État des collecteurs et latence LAN/Internet.
+
+![Network Observatory](assets/screenshots/network-dashboard.png)
+
+### Capacity Engineering
+
+563,91 Mbit/s descendants, 99,96 Mbit/s montants, latence au repos 16,81 ms ; bufferbloat montant +198,15 ms.
+
+![Capacity Engineering](assets/screenshots/capacity-dashboard.png)
+
+### Grafana Alerting
+
+Quatre groupes de règles provisionnés (repliés sur cette capture).
+
+![Grafana Alerting](assets/screenshots/alerting-dashboard.png)
 
 ## Exemple de mesure réelle
 
